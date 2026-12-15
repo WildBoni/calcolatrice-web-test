@@ -7,6 +7,14 @@ const operazioni = {
     "/": dividi,
 };
 
+// Simboli mostrati nello storico (come le etichette dei tasti)
+const SIMBOLI = {
+    "+": "+",
+    "-": "−",
+    "*": "×",
+    "/": "÷",
+};
+
 const display = document.getElementById("display");
 
 let corrente = "0";
@@ -55,14 +63,19 @@ function inserisciPunto() {
 }
 
 function calcola() {
+    // Gli operandi vanno salvati prima: corrente viene sovrascritto dal risultato
+    const primoOperando = precedente;
+    const secondoOperando = Number(corrente);
+    const simbolo = SIMBOLI[operatore];
     try {
-        const risultato = operazioni[operatore](precedente, Number(corrente));
+        const risultato = operazioni[operatore](primoOperando, secondoOperando);
         corrente = formatta(risultato);
     } catch (errore) {
         cancella();
         display.textContent = "Errore: ÷ 0";
         return false;
     }
+    registraStorico(`${formatta(primoOperando)} ${simbolo} ${formatta(secondoOperando)} = ${corrente}`);
     precedente = null;
     operatore = null;
     nuovoNumero = true;
@@ -71,13 +84,15 @@ function calcola() {
 }
 
 function applicaRadice() {
+    const operando = Number(corrente);
     try {
-        corrente = formatta(radiceQuadrata(Number(corrente)));
+        corrente = formatta(radiceQuadrata(operando));
     } catch (errore) {
         cancella();
         display.textContent = "Errore: √ < 0";
         return false;
     }
+    registraStorico(`√${formatta(operando)} = ${corrente}`);
     nuovoNumero = true;
     operandoDaRadice = operatore !== null;
     return true;

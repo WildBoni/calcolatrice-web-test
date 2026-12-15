@@ -35,7 +35,14 @@
             <button type="button" class="operatore" data-azione="uguale" aria-label="Uguale">=</button>
         </div>
     </main>
+    <aside class="storico" aria-labelledby="titolo-storico">
+        <h2 id="titolo-storico">Storico</h2>
+        <p id="storico-vuoto" class="storico-vuoto">Nessuna operazione</p>
+        <ol id="storico-lista" class="storico-lista"></ol>
+        <button type="button" id="svuota-storico" class="svuota-storico">Svuota storico</button>
+    </aside>
     <script src="esempio.js"></script>
+    <script src="storico.js"></script>
     <script src="app.js"></script>
 </body>
 </html>
