@@ -1,8 +1,8 @@
 ---
 titolo: Storico delle operazioni
-stato: verificata
+stato: pr-aperta
 branch: feature/storico-operazioni
-pr:
+pr: https://github.com/WildBoni/calcolatrice-web-test/pull/3
 aggiornato: 2026-12-15
 ---
 # Storico delle operazioni
@@ -172,3 +172,4 @@ L'orchestratore controlla il layout nel browser, affiancato su desktop e in colo
 - 2026-12-15 — Step 4.2 — Dev: creato storico.js, modificati app.js, index.html, style.css, CLAUDE.md.
 - 2026-12-15 — Step 5 — verifica: node --test 141/141 passati (nessun lint configurato); controllo in Chrome: voci corrette, pannello a destra su desktop e sotto a 375px, lista scorrevole, Svuota funziona, nessun errore in console.
 - 2026-12-15 — Step 5 — su richiesta dell'utente rinominate le variabili CSS senza prefisso (--spacing-raggio-storico, --spacing-altezza-max-lista-storico, --spacing-larghezza-storico) e rimossa --larghezza-max-mobile; node --test 141/141 passati.
+- 2026-12-15 — Step 6 — commit b7eb536, push e PR aperta: https://github.com/WildBoni/calcolatrice-web-test/pull/3
