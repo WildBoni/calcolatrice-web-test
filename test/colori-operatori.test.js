@@ -24,8 +24,9 @@ const proprieta = (corpo, nome) => {
     return corrispondenza ? corrispondenza[1].trim().toLowerCase() : null;
 };
 
-// Estrae i bottoni da index.html con le loro classi.
-const bottoni = [...html.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map(([, attributi, testo]) => {
+// Estrae i bottoni dal blocco <div class="tasti"> di index.html con le loro classi.
+const tastiHtml = /<div\s+class="tasti"[^>]*>([\s\S]*?)<\/div>/.exec(html)?.[1] ?? "";
+const bottoni = [...tastiHtml.matchAll(/<button\b([^>]*)>([\s\S]*?)<\/button>/g)].map(([, attributi, testo]) => {
     const classi = (/class="([^"]*)"/.exec(attributi)?.[1] ?? "").split(/\s+/).filter(Boolean);
     return { classi, testo: testo.trim() };
 });

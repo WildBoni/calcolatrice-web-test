@@ -1,6 +1,20 @@
 :root {
     --color-rosso: red;
     --color-blu-operatore: #1a56db;
+    --color-sfondo-storico: #fff;
+    --color-testo-storico: #222;
+    --color-testo-secondario: #6b6b6b;
+    --color-bordo-storico: #e0e0e0;
+    --color-ombra-storico: rgba(0, 0, 0, 0.1);
+    --font-numeri-storico: ui-monospace, monospace;
+    --font-dimensione-storico: 1rem;
+    --spacing-pannelli: 24px;
+    --spacing-interna-storico: 16px;
+    --spacing-voce-storico: 8px;
+    --spacing-bordo-schermo: 32px;
+    --spacing-raggio-storico: 16px;
+    --spacing-altezza-max-lista-storico: 320px;
+    --spacing-larghezza-storico: 280px;
 }
 
 * {
@@ -17,6 +31,7 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: var(--spacing-pannelli);
     background: #f2f2f2;
     font-family: system-ui, sans-serif;
 }
@@ -82,4 +97,59 @@ button:focus-visible {
 
 .larga-3 {
     grid-column: span 3;
+}
+
+.storico {
+    width: var(--spacing-larghezza-storico);
+    padding: var(--spacing-interna-storico);
+    background: var(--color-sfondo-storico);
+    color: var(--color-testo-storico);
+    border-radius: var(--spacing-raggio-storico);
+    box-shadow: 0 4px 20px var(--color-ombra-storico);
+}
+
+.storico h2 {
+    margin: 0 0 var(--spacing-voce-storico);
+    font-size: var(--font-dimensione-storico);
+}
+
+.storico-vuoto {
+    margin: 0 0 var(--spacing-voce-storico);
+    color: var(--color-testo-secondario);
+}
+
+.storico-vuoto[hidden] {
+    display: none;
+}
+
+.storico-lista {
+    margin: 0 0 var(--spacing-interna-storico);
+    padding: 0;
+    list-style: none;
+    max-height: var(--spacing-altezza-max-lista-storico);
+    overflow-y: auto;
+    font-family: var(--font-numeri-storico);
+    font-size: var(--font-dimensione-storico);
+}
+
+.storico-lista li {
+    padding: var(--spacing-voce-storico) 0;
+    border-bottom: 1px solid var(--color-bordo-storico);
+}
+
+.svuota-storico {
+    width: 100%;
+    font-size: var(--font-dimensione-storico);
+}
+
+@media (max-width: 700px) {
+    body {
+        flex-direction: column;
+        justify-content: flex-start;
+        padding: var(--spacing-bordo-schermo) 0;
+    }
+
+    .storico {
+        width: min(var(--spacing-larghezza-storico), 100vw - var(--spacing-bordo-schermo));
+    }
 }
